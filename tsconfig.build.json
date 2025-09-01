@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "src/**/*.mock.ts",
+    "**/__mocks__/*",
+    "**/__tests__/*"
+  ]
+}

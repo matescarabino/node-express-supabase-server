@@ -1,0 +1,49 @@
+{
+  "name": "node-express-supabase-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json && yarn babel",
+    "babel": "node -r dotenv/config ./node_modules/.bin/babel build -d ./build/",
+    "start:build": "TS_NODE_BASEURL=./build ts-node -r tsconfig-paths/register ./build/index.js",
+    "start": "nodemon",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint --ext .js,.ts,.test.ts .",
+    "format": "prettier --write './**/*.{ts,test.ts}' --config ./.prettierrc",
+    "lint:fix": "eslint --fix && yarn format",
+    "pre-commit": "yarn type-check && yarn lint",
+    "prepare": "husky install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@supabase/supabase-js": "^2.56.1",
+    "babel-cli": "^6.26.0",
+    "babel-plugin-transform-inline-environment-variables": "^0.4.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.1",
+    "express-async-errors": "^3.1.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.12",
+    "@types/express": "^4.17.13",
+    "@types/node": "^18.7.6",
+    "@typescript-eslint/eslint-plugin": "^5.33.1",
+    "@typescript-eslint/parser": "^5.33.1",
+    "babel-plugin-module-resolver": "^4.1.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.22.0",
+    "eslint-config-prettier": "^8.5.0",
+    "husky": "^9.1.7",
+    "nodemon": "^2.0.19",
+    "prettier": "^2.7.1",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.1.0",
+    "typescript": "^4.7.4"
+  }
+}
